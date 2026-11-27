@@ -1,12 +1,24 @@
-from connection import connect_db
-con = connect_db("master", autocommit=True)
+from connection import DatabaseConnection
 
-cursor = con.cursor()
 
-cursor.execute("""
-IF DB_ID('E-Commerce_Customer_Behavior') IS NULL
-CREATE DATABASE [E-Commerce_Customer_Behavior]
-""")
+class DatabaseCreator:
+    """
+    Tạo database nếu chưa tồn tại.
+    Không còn chạy ngay khi import file.
+    """
 
-con.commit()
-con.close()
+    def __init__(self, db: DatabaseConnection | None = None):
+        self.db = db or DatabaseConnection()
+
+    def run(self) -> None:
+        db_name = self.db.database
+        # Dùng master + autocommit vì CREATE DATABASE không chạy trong transaction
+        con = self.db.connect("master", autocommit=True)
+        try:
+            cursor = con.cursor()
+            cursor.execute(
+                f"IF DB_ID(N'{db_name}') IS NULL CREATE DATABASE [{db_name}]"
+            )
+            print(f"[OK] Database '{db_name}' sẵn sàng.")
+        finally:
+            con.close()
