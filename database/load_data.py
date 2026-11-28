@@ -19,9 +19,9 @@ class DataLoader:
     # (tên bảng SQL, tên file CSV) - đúng thứ tự bảng con sau cha
     SOURCES = [
         ("customers_dim", "customers_cleaned.csv"),
-        ("products_dim",  "products_clean.csv"),
+        ("products_dim",  "products_cleaned.csv"),
         ("sales_fact",    "sales_cleaned.csv"),
-        ("order_bridge",  "orders_clean.csv"),
+        ("order_bridge",  "orders_cleaned.csv"),
     ]
 
     def __init__(

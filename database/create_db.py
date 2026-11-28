@@ -4,7 +4,6 @@ from connection import DatabaseConnection
 class DatabaseCreator:
     """
     Tạo database nếu chưa tồn tại.
-    Không còn chạy ngay khi import file.
     """
 
     def __init__(self, db: DatabaseConnection | None = None):

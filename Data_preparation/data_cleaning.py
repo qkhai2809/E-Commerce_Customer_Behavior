@@ -1,6 +1,5 @@
 import pandas as pd
-from datetime import datetime
-## Standardize string
+# Standardize string
 def standardize_columns(df):
     df = df.copy()
     df.columns = (
@@ -14,7 +13,7 @@ def clean_text_col(df, columns):
     for col in columns:
         df[col] = df[col].str.strip()
     return df
-## Data type
+# Data type
 def convert_datetime(df, columns):
     
     df = df.copy()
@@ -29,10 +28,16 @@ def convert_datetime(df, columns):
     return df
 def convert_numeric(df, rules):
     df = df.copy()
-    for col, type in rules.items():
-        df[col] = pd.to_numeric(df[col], errors="coerce").astype(type)
+    for col, dtype in rules.items():
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+
+        if dtype == "int":
+            df[col] = df[col].astype("Int64")
+        else:
+            df[col] = df[col].astype(dtype)
+
     return df
-## Data quality
+# Data quality
 def remove_duplicate(df):
     df = df.copy()
     df = df.drop_duplicates()
@@ -49,11 +54,10 @@ def remove_missing(df, name):
         columns = rules[name]
         df = df.dropna(subset = columns)
     return df
+# Remove some unecessary columns
 def remove_col(df, column):
     df = df.copy()
-    for col in column:
-        if col in list(df.columns):
-            df.drop(columns = column, inplace = True)
+    df = df.drop(columns = column, errors = "ignore")
     return df
 ## Validation
 def valid(df):
