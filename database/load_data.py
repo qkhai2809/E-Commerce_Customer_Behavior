@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy import text
 
-from connection import DatabaseConnection
+from .connection import DatabaseConnection
 
 # Đường dẫn tính từ file này lên root dự án
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

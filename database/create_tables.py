@@ -1,4 +1,4 @@
-from connection import DatabaseConnection
+from .connection import DatabaseConnection
 
 
 class TableCreator:
